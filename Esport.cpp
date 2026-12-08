@@ -1,9 +1,22 @@
 #include "Esport.h"
 
 //primitif turnamen
-void createList(listTurnamen &t);
-boolean isEmptyTurnamen(listTurnamen t);
-adr_turnamen createElmTurnamen(turnamen x);
+void createList(listTurnamen &t){
+    t->firstTurnamen = nullptr;
+}
+
+boolean isEmptyTurnamen(listTurnamen t){
+    return t->firstTurnamen == nullptr;
+}
+adr_turnamen createElmTurnamen(turnamen x){
+    adr_turnamen p = new elmTurnamen();
+    p->info.nama = x.nama;
+    p->info.jadwal = x.nama;
+    p->info.game = x.game;
+    p->next = nullptr;
+    p->firstTim = nullptr;
+    return p;
+}
 void insertTurnamen(listTurnamen &t, adr_turnamen p);
 void deleteTurnamen(listTurnamen &t, adr_turnamen p);
 adr_turnamen findTurnamen(listTurnamen t);
