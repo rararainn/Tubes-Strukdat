@@ -24,20 +24,26 @@ void insertTurnamen(listTurnamen &t, adr_turnamen p){
         t.firstTurnamen = p;
     } else {
         adr_turnamen q = t.firstTurnamen;
-        while (q->next != nullptr) q = q->next;
+        while (q->next != nullptr) {
+            q = q->next;
+        }
         q->next = p;
     }
 }
 void deleteTurnamen(listTurnamen &t, adr_turnamen p){
-    if (p == nullptr || isEmptyTurnamen(t)) {
-        return;
+    if (isEmptyTurnamen(t)) {
+        return nullptr;
     }
     if (t.firstTurnamen == p) {
         t.firstTurnamen = p->next;
     } else {
         adr_turnamen q = t.firstTurnamen;
-        while (q->next != nullptr && q->next != p) q = q->next;
-        if (q->next == nullptr) return;
+        while (q->next != nullptr && q->next != p) {
+            q = q->next;
+        }
+        if (q->next == nullptr){
+            return nullptr;
+        }
         q->next = p->next;
     }
     p->next = nullptr;
