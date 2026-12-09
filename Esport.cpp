@@ -13,7 +13,7 @@ boolean isEmptyTurnamen(listTurnamen t){
 adr_turnamen createElmTurnamen(turnamen x){
     adr_turnamen p = new elmTurnamen();
     p->info.nama = x.nama;
-    p->info.jadwal = x.nama;
+    p->info.jadwal = x.jadwal;
     p->info.game = x.game;
     p->next = nullptr;
     p->firstTim = nullptr;
@@ -71,11 +71,10 @@ adr_player findPlayer(adr_tim);
 //print
 void printAll(listTurnamen t);
 void printTurnamenInfo(listTurnamen t);
-void printOnlyTimName(listTurnamen t);
 void printAllTim(listTurnamen t);
 void printTeamPlayer(listTurnamen t);
 
 //sort
-void sortTurnamenByName(listTurnamen &t);
-void sortTimName(listTurnamen &t);
+void sortTurnamenByJadwal(listTurnamen &t);
+void sortTimId(listTurnamen &t);
 void sortPlayerName(listTurnamen &t);

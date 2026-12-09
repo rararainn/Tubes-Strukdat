@@ -4,9 +4,14 @@ typedef struct elmTurnamen *adr_turnamen;
 typedef struct elmPlayer *adr_player;
 typedef struct elmTim *adr_tim;
 
+struct date{
+    int hari;
+    int bulan;
+    int tahun;
+};
 struct turnamen{
     string nama;
-    string jadwal;
+    date jadwal; // date
     string game;
 };
 
@@ -66,12 +71,13 @@ adr_player findPlayer(adr_tim);
 //print
 void printAll(listTurnamen t);
 void printTurnamenInfo(listTurnamen t);
-void printOnlyTimName(listTurnamen t);
 void printAllTim(listTurnamen t);
 void printTeamPlayer(listTurnamen t);
 
 //sort
-void sortTurnamenByName(listTurnamen &t);
-void sortTimName(listTurnamen &t);
+void sortTurnamenByJadwal(listTurnamen &t); // jadwal
+void sortTimId(listTurnamen &t); // id
 void sortPlayerName(listTurnamen &t);
+
+
 #endif // ESPORT_H_INCLUDED
