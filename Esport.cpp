@@ -2,6 +2,21 @@
 #include <iostream>
 
 using namespace std;
+
+//deallocate pointer untuk delete procedure
+void deallocateTurnamen(adr_turnamen p){
+    delete p;
+    p = nullptr;
+}
+void deallocateTim(adr_tim p){
+    delete p;
+    p = nullptr;
+}
+void deallocatePlayer(adr_player p){
+    delete p;
+    p = nullptr;
+}
+
 //primitif turnamen
 void createList(listTurnamen &t){
     t.firstTurnamen = nullptr;
@@ -57,10 +72,27 @@ adr_turnamen findTurnamen(listTurnamen t){
 }
 
 //primitif tim
-adr_tim createElmTim(tim x);
-void insertTim(adr_turnamen &t, adr_tim p);
-void deleteTim(adr_turnamen &t, adr_tim p);
-adr_tim findTim(adr_turnamen t);
+adr_tim createElmTim(tim x){
+    adr_tim p = new elmTim;
+    p->info.id = x.id;
+    p->info.nama = x.nama;
+    p->next = nullptr;
+    p->firstPlayer = nullptr;
+    return p;
+}
+
+bool isEmptyTIm(adr_turnamen p){
+    return p->firstTim == nullptr;
+}
+void insertTim(adr_turnamen &t, adr_tim p){
+
+}
+void deleteTim(adr_turnamen &t, adr_tim p){
+
+}
+adr_tim findTim(adr_turnamen t){
+
+}
 
 //primitif player
 adr_player createElmPlayer(player x);

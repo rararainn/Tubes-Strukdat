@@ -48,6 +48,11 @@ struct listTurnamen{
     adr_turnamen firstTurnamen;
 };
 
+//deallocate pointer untuk delete procedure
+void deallocateTurnamen(adr_turnamen p);
+void deallocateTim(adr_tim p);
+void deallocatePlayer(adr_player p);
+
 //primitif turnamen
 void createList(listTurnamen &t);
 boolean isEmptyTurnamen(listTurnamen t);
