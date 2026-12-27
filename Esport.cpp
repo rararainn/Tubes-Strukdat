@@ -5,13 +5,31 @@ using namespace std;
 
 //deallocate pointer untuk delete procedure
 void deallocateTurnamen(adr_turnamen p){
+    if (p == nullptr){
+        return ;
+    }
+    while (p->firstPlayer != nullptr){
+        adr_tim q = p->firstTim;
+        p->firstTim = q->next;
+        deallocateTim(q);
+    }
     delete p;
     p = nullptr;
 }
+
 void deallocateTim(adr_tim p){
+    if (p == nullptr){
+        return ;
+    }
+    while (p->firstPlayer != nullptr){
+        adr_player q = p->firstPlayer;
+        p->firstPlayer = q->next;
+        deallocatePlayer(q);
+    }
     delete p;
     p = nullptr;
 }
+
 void deallocatePlayer(adr_player p){
     delete p;
     p = nullptr;
@@ -46,8 +64,8 @@ void insertTurnamen(listTurnamen &t, adr_turnamen p){
     }
 }
 void deleteTurnamen(listTurnamen &t, adr_turnamen p){
-    if (isEmptyTurnamen(t)) {
-        return nullptr;
+    if (isEmptyTurnamen(t)|| p == nullptr) {
+        return;
     }
     if (t.firstTurnamen == p) {
         t.firstTurnamen = p->next;
@@ -57,13 +75,13 @@ void deleteTurnamen(listTurnamen &t, adr_turnamen p){
             q = q->next;
         }
         if (q->next == nullptr){
-            return nullptr;
+            return;
         }
         q->next = p->next;
     }
-    p->next = nullptr;
+    deallocateTurnamen(p);
 }
-adr_turnamen findTurnamen(listTurnamen t){
+adr_turnamen findTurnamen(listTurnamen t, string nama){
     adr_turnamen p = t.firstTurnamen;
     while (p != nullptr && p->info.nama != nama){
         p = p->next;
@@ -85,13 +103,41 @@ bool isEmptyTIm(adr_turnamen p){
     return p->firstTim == nullptr;
 }
 void insertTim(adr_turnamen &t, adr_tim p){
-
+    if (isEmptyTIm(t)) {
+        t->firstTim = p;
+    } else {
+        adr_tim q = t->firstTim;
+        while (q->next != nullptr) {
+            q = q->next;
+        }
+        q->next = p;
+    }
 }
 void deleteTim(adr_turnamen &t, adr_tim p){
+    if(isEmptyTIm(t)|| p == nullptr){
+        return;
+    }
+    if(t->firstTim == p){
+        t->firstTim = p->next;
+    }else{
+        adr_tim q = t->firstTim;
+        while(q ->next != nullptr && q->next != p){
+            q = q->next;
+        }
+        if (q ->next == nullptr){
+            return;
+        }
+        q->next = p->next;
+    }
 
+    deallocateTim(p)
 }
-adr_tim findTim(adr_turnamen t){
-
+adr_tim findTim(adr_turnamen t, string id){
+    adr_tim p = t->firstTim;
+    while (p != nullptr && p->info.id != id){
+        p = p->next;
+    }
+    return p;
 }
 
 //primitif player
@@ -106,7 +152,29 @@ void printTurnamenInfo(listTurnamen t);
 void printAllTim(listTurnamen t);
 void printTeamPlayer(listTurnamen t);
 
-//sort
-void sortTurnamenByJadwal(listTurnamen &t);
-void sortTimId(listTurnamen &t);
+//sort ascending
+void sortTurnamenByJadwal(listTurnamen &t){
+    adr_turnamen sorted = nullptr;
+    adr_turnamen p = t.firstTurnamen;
+
+    while(p != nullptr){
+        adr_turnamen nextTurnamen = p->next;
+        if(sorted == nullptr || p->info.jadwal < sorted->info.jadwal){
+            p->next = sorted;
+            sorted = p;
+        }else{
+            adr_turnamen q = sorted;
+            while(q->next != nullptr && q->next->info.jadwal<= p->info.jadwal){
+                q = q->next;
+            }
+            p->next = q->next;
+            q->next =  p;
+        }
+        p = nextTurnamen;
+    }
+    t.firstTurnamen = sorted;
+}
+void sortTimId(listTurnamen &t){
+
+}
 void sortPlayerName(listTurnamen &t);
