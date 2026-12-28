@@ -21,7 +21,6 @@ struct tim{
 };
 
 struct player{
-    string nama;
     string id;
     string username;
     string role;
@@ -81,8 +80,8 @@ void printTeamPlayer(listTurnamen t);
 
 //sort
 void sortTurnamenByJadwal(listTurnamen &t); // jadwal
-void sortTimId(listTurnamen &t); // id
-void sortPlayerName(listTurnamen &t);
+void sortTimId(adr_turnamen &t); // id
+void sortPlayerName(adr_tim &t);
 
 
 #endif // ESPORT_H_INCLUDED

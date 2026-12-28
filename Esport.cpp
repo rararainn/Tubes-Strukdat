@@ -174,7 +174,45 @@ void sortTurnamenByJadwal(listTurnamen &t){
     }
     t.firstTurnamen = sorted;
 }
-void sortTimId(listTurnamen &t){
+void sortTimId(adr_turnamen &t ){
+    adr_tim sorted = nullptr;
+    adr_tim p = t->firstTim;
 
+    while (p != nullptr){
+        adr_tim nextTim = p->next;
+        if(sorted == nullptr || p->info.id <sorted->info.id){
+            p->next = sorted ;
+            sorted = p;
+        }else{
+            adr_tim q = sorted;
+            while(q->next != nullptr && q->info.id <= p->info.id){
+                q = q->next;
+            }
+            p->next = q->next;
+            q->next = p;
+        }
+        p = nextTim;
+    }
+    t->firstTim = sorted;
 }
-void sortPlayerName(listTurnamen &t);
+void sortPlayerName(adr_tim &t){
+    adr_player sorted = nullptr;
+    adr_player p = t->firstPlayer;
+
+    while(p!= nullptr){
+        adr_tim nextPlayer = p->next;
+        if(sorted == nullptr || p->info.username < sorted->info.username){
+            p->next = sorted;
+            sorted = p;
+        }else{
+            adr_player q = sorted;
+            while(q->next != nullptr && q->info.username <= q->info.id){
+                q = q->next;
+            }
+            p->next = q->next;
+            q->next = p;
+        }
+        p = nextPlayer;
+    }
+    t->firstPlayer = sorted;
+}
