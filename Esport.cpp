@@ -8,7 +8,7 @@ void deallocateTurnamen(adr_turnamen p){
     if (p == nullptr){
         return ;
     }
-    while (p->firstPlayer != nullptr){
+    while (p->firstTim != nullptr){
         adr_tim q = p->firstTim;
         p->firstTim = q->next;
         deallocateTim(q);
@@ -40,7 +40,7 @@ void createList(listTurnamen &t){
     t.firstTurnamen = nullptr;
 }
 
-boolean isEmptyTurnamen(listTurnamen t){
+bool isEmptyTurnamen(listTurnamen t){
     return t.firstTurnamen == nullptr;
 }
 adr_turnamen createElmTurnamen(turnamen x){
@@ -130,7 +130,7 @@ void deleteTim(adr_turnamen &t, adr_tim p){
         q->next = p->next;
     }
 
-    deallocateTim(p)
+    deallocateTim(p);
 }
 adr_tim findTim(adr_turnamen t, string id){
     adr_tim p = t->firstTim;
@@ -141,16 +141,178 @@ adr_tim findTim(adr_turnamen t, string id){
 }
 
 //primitif player
-adr_player createElmPlayer(player x);
-void insertPlayer(adr_tim &t, adr_player p);
-void deletePlayer(adr_tim &t, adr_player p);
-adr_player findPlayer(adr_tim);
+adr_player createElmPlayer(player x){
+    adr_player p = new elmPlayer;
+    p->info.id = x.id;
+    p->info.username = x.username;
+    p->info.role = x.role;
+    p->next = nullptr;
+    return p;
+}
+
+bool isEmptyPlayer(adr_tim t){
+    return t == nullptr || t->firstPlayer == nullptr;
+}
+
+void insertPlayer(adr_tim &t, adr_player p){
+    if (t == nullptr || p == nullptr){
+        return;
+    }
+    if (isEmptyPlayer(t)){
+        t->firstPlayer = p;
+    } else {
+        adr_player q = t->firstPlayer;
+        while (q->next != nullptr){
+            q = q->next;
+        }
+        q->next = p;
+    }
+}
+
+void deletePlayer(adr_tim &t, adr_player p){
+    if (isEmptyPlayer(t) || p == nullptr){
+        return;
+    }
+    if (t->firstPlayer == p){
+        t->firstPlayer = p->next;
+    } else {
+        adr_player q = t->firstPlayer;
+        while (q->next != nullptr && q->next != p){
+            q = q->next;
+        }
+        if (q->next == nullptr){
+            return;
+        }
+        q->next = p->next;
+    }
+    deallocatePlayer(p);
+}
+
+adr_player findPlayer(adr_tim t, string id){
+    if (t == nullptr){
+        return nullptr;
+    }
+    adr_player p = t->firstPlayer;
+    while (p != nullptr && p->info.id != id){
+        p = p->next;
+    }
+    return p;
+}
 
 //print
-void printAll(listTurnamen t);
-void printTurnamenInfo(listTurnamen t);
-void printAllTim(listTurnamen t);
-void printTeamPlayer(listTurnamen t);
+void printAll(listTurnamen t){
+    if (t.firstTurnamen == nullptr){
+        cout << "List turnamen kosong." << endl;
+        return;
+    }
+    adr_turnamen p = t.firstTurnamen;
+    int noTurnamen = 1;
+    while (p != nullptr){
+        cout << noTurnamen << ". Turnamen: " << p->info.nama
+             << " | Game: " << p->info.game
+             << " | Jadwal: " << p->info.jadwal.hari << "/"
+             << p->info.jadwal.bulan << "/" << p->info.jadwal.tahun << endl;
+        if (p->firstTim == nullptr){
+            cout << "   (Belum ada tim)" << endl;
+        } else {
+            adr_tim q = p->firstTim;
+            while (q != nullptr){
+                cout << "   - Tim: " << q->info.nama << " (ID: " << q->info.id << ")" << endl;
+                if (q->firstPlayer == nullptr){
+                    cout << "       (Belum ada player)" << endl;
+                } else {
+                    adr_player r = q->firstPlayer;
+                    while (r != nullptr){
+                        cout << "       * " << r->info.username
+                             << " (ID: " << r->info.id
+                             << ", Role: " << r->info.role << ")" << endl;
+                        r = r->next;
+                    }
+                }
+                q = q->next;
+            }
+        }
+        p = p->next;
+        noTurnamen++;
+    }
+}
+
+void printTurnamenInfo(listTurnamen t){
+    if (t.firstTurnamen == nullptr){
+        cout << "List turnamen kosong." << endl;
+        return;
+    }
+    adr_turnamen p = t.firstTurnamen;
+    int no = 1;
+    while (p != nullptr){
+        cout << no << ". " << p->info.nama
+             << " | Game: " << p->info.game
+             << " | Jadwal: " << p->info.jadwal.hari << "/"
+             << p->info.jadwal.bulan << "/" << p->info.jadwal.tahun << endl;
+        p = p->next;
+        no++;
+    }
+}
+
+void printAllTim(listTurnamen t){
+    if (t.firstTurnamen == nullptr){
+        cout << "List turnamen kosong." << endl;
+        return;
+    }
+    adr_turnamen p = t.firstTurnamen;
+    bool adaTim = false;
+    while (p != nullptr){
+        cout << "Turnamen: " << p->info.nama << endl;
+        if (p->firstTim == nullptr){
+            cout << "   (Belum ada tim)" << endl;
+        } else {
+            adr_tim q = p->firstTim;
+            while (q != nullptr){
+                adaTim = true;
+                cout << "   - " << q->info.nama << " (ID: " << q->info.id << ")" << endl;
+                q = q->next;
+            }
+        }
+        p = p->next;
+    }
+    if (!adaTim){
+        cout << "Belum ada tim terdaftar di turnamen mana pun." << endl;
+    }
+}
+
+void printTeamPlayer(listTurnamen t){
+    if (t.firstTurnamen == nullptr){
+        cout << "List turnamen kosong." << endl;
+        return;
+    }
+    adr_turnamen p = t.firstTurnamen;
+    bool adaTim = false;
+    while (p != nullptr){
+        adr_tim q = p->firstTim;
+        while (q != nullptr){
+            adaTim = true;
+            cout << "Tim: " << q->info.nama
+                 << " (ID: " << q->info.id
+                 << ", Turnamen: " << p->info.nama << ")" << endl;
+            if (q->firstPlayer == nullptr){
+                cout << "   (Belum ada player)" << endl;
+            } else {
+                adr_player r = q->firstPlayer;
+                while (r != nullptr){
+                    cout << "   - " << r->info.username
+                         << " (ID: " << r->info.id
+                         << ", Role: " << r->info.role << ")" << endl;
+                    r = r->next;
+                }
+            }
+            q = q->next;
+        }
+        p = p->next;
+    }
+    if (!adaTim){
+        cout << "Belum ada tim terdaftar di turnamen mana pun." << endl;
+    }
+}
 
 //sort ascending
 void sortTurnamenByJadwal(listTurnamen &t){

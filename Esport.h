@@ -54,7 +54,7 @@ void deallocatePlayer(adr_player p);
 
 //primitif turnamen
 void createList(listTurnamen &t);
-boolean isEmptyTurnamen(listTurnamen t);
+bool isEmptyTurnamen(listTurnamen t);
 adr_turnamen createElmTurnamen(turnamen x);
 void insertTurnamen(listTurnamen &t, adr_turnamen p);
 void deleteTurnamen(listTurnamen &t, adr_turnamen p);
@@ -70,7 +70,7 @@ adr_tim findTim(adr_turnamen t);
 adr_player createElmPlayer(player x);
 void insertPlayer(adr_tim &t, adr_player p);
 void deletePlayer(adr_tim &t, adr_player p);
-adr_player findPlayer(adr_tim);
+adr_player findPlayer(adr_tim t, string id);
 
 //print
 void printAll(listTurnamen t);
