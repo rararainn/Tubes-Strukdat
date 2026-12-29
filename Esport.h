@@ -1,5 +1,8 @@
 #ifndef ESPORT_H_INCLUDED
 #define ESPORT_H_INCLUDED
+#include <iostream>
+
+using namespace std;
 typedef struct elmTurnamen *adr_turnamen;
 typedef struct elmPlayer *adr_player;
 typedef struct elmTim *adr_tim;
@@ -46,6 +49,8 @@ struct elmPlayer{
 struct listTurnamen{
     adr_turnamen firstTurnamen;
 };
+//jadwal
+int hitungTanggal(date d);
 
 //deallocate pointer untuk delete procedure
 void deallocateTurnamen(adr_turnamen p);

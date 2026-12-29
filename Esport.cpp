@@ -3,6 +3,10 @@
 
 using namespace std;
 
+int hitungTanggal(date d){
+    return d.tahun * 10000 + d.bulan * 100 + d.hari;
+}
+
 //deallocate pointer untuk delete procedure
 void deallocateTurnamen(adr_turnamen p){
     if (p == nullptr){
@@ -321,12 +325,13 @@ void sortTurnamenByJadwal(listTurnamen &t){
 
     while(p != nullptr){
         adr_turnamen nextTurnamen = p->next;
-        if(sorted == nullptr || p->info.jadwal < sorted->info.jadwal){
+        int pTime = hitungTanggal(p->info.jadwal);
+        if(sorted == nullptr || pTime < hitungTanggal(sorted->info.jadwal)){
             p->next = sorted;
             sorted = p;
         }else{
             adr_turnamen q = sorted;
-            while(q->next != nullptr && q->next->info.jadwal<= p->info.jadwal){
+            while(q->next != nullptr && hitungTanggal(q->info.jadwal)<= pTime){
                 q = q->next;
             }
             p->next = q->next;
@@ -362,7 +367,7 @@ void sortPlayerName(adr_tim &t){
     adr_player p = t->firstPlayer;
 
     while(p!= nullptr){
-        adr_tim nextPlayer = p->next;
+        adr_player nextPlayer = p->next;
         if(sorted == nullptr || p->info.username < sorted->info.username){
             p->next = sorted;
             sorted = p;
