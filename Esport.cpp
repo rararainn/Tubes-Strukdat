@@ -331,7 +331,7 @@ void sortTurnamenByJadwal(listTurnamen &t){
             sorted = p;
         }else{
             adr_turnamen q = sorted;
-            while(q->next != nullptr && hitungTanggal(q->info.jadwal)<= pTime){
+            while(q->next != nullptr && hitungTanggal(q->next->info.jadwal)<= pTime){
                 q = q->next;
             }
             p->next = q->next;
@@ -352,7 +352,7 @@ void sortTimId(adr_turnamen &t ){
             sorted = p;
         }else{
             adr_tim q = sorted;
-            while(q->next != nullptr && q->info.id <= p->info.id){
+            while(q->next != nullptr && q->next->info.id <= p->info.id){
                 q = q->next;
             }
             p->next = q->next;
@@ -373,7 +373,7 @@ void sortPlayerName(adr_tim &t){
             sorted = p;
         }else{
             adr_player q = sorted;
-            while(q->next != nullptr && q->info.username <= q->info.id){
+            while(q->next != nullptr && q->next->info.username <= q->info.id){
                 q = q->next;
             }
             p->next = q->next;

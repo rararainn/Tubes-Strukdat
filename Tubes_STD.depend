@@ -1,4 +1,12 @@
 # depslib dependency file v1.0
-1796753258 source:c:\users\darrell\downloads\tubes\tubes-strukdat\main.cpp
+1798570189 source:c:\users\darrell\downloads\tubes\tubes-strukdat\main.cpp
+	<iostream>
+	"Esport.h"
+
+1798568161 source:c:\users\darrell\downloads\tubes\tubes-strukdat\esport.cpp
+	"Esport.h"
+	<iostream>
+
+1798568565 c:\users\darrell\downloads\tubes\tubes-strukdat\esport.h
 	<iostream>
 
