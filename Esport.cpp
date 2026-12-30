@@ -238,6 +238,7 @@ void printAll(listTurnamen t){
         }
         p = p->next;
         noTurnamen++;
+        cout<<endl;
     }
 }
 
