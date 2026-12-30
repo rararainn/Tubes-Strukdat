@@ -374,7 +374,7 @@ void sortPlayerName(adr_tim &t){
             sorted = p;
         }else{
             adr_player q = sorted;
-            while(q->next != nullptr && q->next->info.username <= q->info.id){
+            while(q->next != nullptr && q->next->info.username <= p->info.username){
                 q = q->next;
             }
             p->next = q->next;
